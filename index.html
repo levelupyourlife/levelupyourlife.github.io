@@ -3,240 +3,123 @@
 <head>
 <meta charset="utf-8">
 <title>Level up your life</title>
-<meta name="claude:search" content="A link-in-bio page laid out like a phone home screen, with three large animated app widgets: GORI GORI, Tokepi and Banana MBA. Below them is a list of five more apps by the same maker, each with a one-sentence description. Tapping a widget or a row opens that app in the App Store. White ground with red, sky blue and banana yellow tiles, in English or Japanese.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="A link-in-bio page laid out like a smartwatch app list: round icons and names on black, shrinking softly at the top and bottom edges as you scroll. Three recommended iPhone apps, GORI GORI, Tokepi and Banana MBA, sit in large tinted rows with moving characters and progress rings, followed by five more apps. Tapping a row opens that app in the App Store. English or Japanese.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="GORI GORI, Tokepi and Banana MBA. Three iPhone apps, and a few more.">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<meta name="theme-color" content="#000000">
 <style>
-:root{color-scheme:light;--ink:#15130f;--soft:#5d5a54}
+:root{color-scheme:dark;--soft:#a1a1a6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:500 15px/1.4 ui-rounded,"SF Pro Rounded",system-ui,"Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:460px;margin:auto;padding:26px 18px 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
-h1,.n{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400}
-h1{grid-column:1/-1;margin:20px 0 4px;font-size:min(15.6vw,76px);line-height:1.02;letter-spacing:-.03em}
-h1>span>span{display:block;white-space:nowrap}
-/* the words climb: every letter lands one step higher than the last */
-.up i{display:inline-block;font-style:normal;translate:0 calc(var(--n)*-.045em);animation:step .55s cubic-bezier(.25,1.7,.5,1) calc(.1s + var(--n)*.07s) both}
-.up i:nth-last-child(-n+2){color:#e93324}
-@keyframes step{from{transform:translateY(.5em) scaleY(.6);opacity:0}}
-h1 .ja,:lang(ja) h1 .en{display:none}:lang(ja) h1 .ja{display:block}
-:lang(ja) h1{font-size:min(13.6vw,68px);line-height:1.14}
-:lang(ja) .up i:nth-last-child(-n+3){color:#e93324}
-.app{display:block;color:inherit;text-decoration:none;border-radius:34px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
-.app:active{transform:scale(.95)}
-.app:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
-.tile{position:relative;border-radius:34px;aspect-ratio:1;isolation:isolate}
-h2{grid-column:1/-1;margin:14px 0 0;font-size:21px;font-weight:800;line-height:1.2}
-#gori{grid-column:1/-1;padding-top:14px}
-#gori .tile{aspect-ratio:1.62;--hi:#ffc24a}
-#toke .tile{--hi:#ff8fb1}
-#bana .tile{--hi:#ffd23e}
-/* Scene tiles: one dark card stays and reshapes while the ground and the character change around it */
-.bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;background:var(--c0)}
-.bg i{position:absolute;inset:0;background:var(--c);-webkit-mask:linear-gradient(100deg,#000 42%,#0000 58%) 100% 0/320% 100%;mask:linear-gradient(100deg,#000 42%,#0000 58%) 100% 0/320% 100%}
-.bg i.in{animation:sweep .75s cubic-bezier(.5,0,.3,1) both}
-@keyframes sweep{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.actor{position:absolute;pointer-events:none;opacity:0;transform:translateX(34%) rotate(14deg) scale(.15);transform-origin:50% 80%;transition:transform .28s cubic-bezier(.6,0,.9,.5),opacity .12s .16s}
-.actor.on{opacity:1;transform:none;transition:transform .7s cubic-bezier(.22,1.55,.4,1) .2s,opacity .1s .2s}
-.actor img{position:absolute;bottom:0;left:50%;height:100%;max-width:none;translate:-50% 0;transform-origin:50% 100%;visibility:hidden}
-.actor img.on{visibility:visible}
-.actor img.pop{animation:pop .5s cubic-bezier(.25,1.5,.5,1)}
-@keyframes pop{0%{transform:scale(1.07,.86)}55%{transform:scale(.97,1.04)}100%{transform:none}}
-#gori .actor{inset:-34px 0 0 44%}
-#gori .actor img:nth-child(3){height:86%;left:32%}
-#gori .actor.wide{top:6px;left:24%}
-#bana .actor{inset:-22px 0 46px}
-#bana .actor.stand{top:14px}
-.float{position:absolute;left:16px;bottom:24px;z-index:1;animation:bob 3.6s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(2px) rotate(-.6deg)}to{transform:translateY(-4px) rotate(.6deg)}}
-.float:before{content:"";position:absolute;inset:auto 8% -13px;height:12px;border-radius:50%;background:#0006;filter:blur(7px)}
-.card{position:relative;border-radius:22px;background:linear-gradient(160deg,#2b2724,#12100e 60%);color:#fff;box-shadow:inset 0 1px 0 #ffffff2e;transition:width .55s cubic-bezier(.3,1.35,.45,1),height .55s cubic-bezier(.3,1.35,.45,1);overflow:hidden}
-.pane{padding:13px 16px 14px;width:max-content;opacity:0;transform:scaleY(.2);transition:opacity .14s,transform .22s;transform-origin:50% 60%}
-.pane+.pane{position:absolute;left:0;top:0}.pane:first-child{position:relative}
-.sized .pane{position:absolute;left:0;top:0}
-.pane.on{opacity:1;transform:none;transition:opacity .25s .24s,transform .45s cubic-bezier(.25,1.4,.5,1) .24s}
-.k{font-weight:700;font-size:15px;line-height:1.2;display:block;white-space:nowrap}
-.q{color:#bdb6ad;font-size:14px;display:block;line-height:1.25;white-space:nowrap}
-.v{font-weight:800;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;display:block}
-.v.n{font-weight:400;font-size:clamp(40px,12vw,54px);line-height:1;letter-spacing:-.04em;min-width:3.1em;display:flex;align-items:flex-end;margin-top:4px}
-.v.n .roll{display:grid}
-.v.n small{font-size:.42em;line-height:1.35;letter-spacing:0;margin-right:.12em}
-.hi{color:var(--hi)}
-.roll{display:inline-grid;overflow:hidden;vertical-align:baseline}.roll span{grid-area:1/1}
-.bar{display:block;height:8px;border-radius:8px;background:#ffffff26;margin-top:9px;overflow:hidden}
-.bar b{display:block;height:100%;border-radius:8px;background:var(--hi);transform-origin:0 50%;transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
-.ok{position:absolute;right:-9px;top:-13px;width:38px;height:38px;overflow:visible;transform:scale(0);transition:transform .2s}
-.ok circle{fill:var(--hi)}.ok path{fill:none;stroke:#15130f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.ok .t{stroke-dasharray:22;stroke-dashoffset:22}.ok .r{stroke-dasharray:6;stroke-dashoffset:6}
-.ok.on{transform:none;transition:transform .45s cubic-bezier(.25,1.8,.5,1)}
-.ok.on .t{stroke-dashoffset:0;transition:stroke-dashoffset .25s .18s}.ok.on .r{stroke-dashoffset:0;transition:stroke-dashoffset .2s .32s}
-#toke .float,#bana .float{left:9px;right:9px;bottom:12px}
-#toke .pane,#bana .pane{width:100%;padding:10px 13px 11px}
-#toke .v,#bana .v{font-size:23px}
-#bana .k{font-size:14px}
-#toke .ok,#bana .ok{right:-5px}
-#toke .float{bottom:8px}#toke .card{border-radius:18px}
-#toke .k{font-size:13px;letter-spacing:-.02em;flex:1 0 auto}#toke .v{flex:none}#toke .pane{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:8px 11px 10px}
-#toke .v{font-size:16px}#toke .bar{flex:0 0 100%;height:7px;margin-top:5px}#toke .ok{width:30px;height:30px}
-.bars{display:flex;gap:6px;align-items:end;height:50px;margin-top:6px}
-.bars b{flex:1;border-radius:6px 6px 3px 3px;background:#fff6;transform-origin:50% 100%;transform:scaleY(.03);transition:transform .55s cubic-bezier(.25,1.5,.5,1)}
-.bars b:last-child{background:var(--hi)}
-.on .bars b{transform:none}.on .bars b:nth-child(1){transition-delay:.45s}.on .bars b:nth-child(2){transition-delay:.65s}.on .bars b:nth-child(3){transition-delay:.95s}
-.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;background:#c5e8fa}
-.clip>*{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-video{opacity:0;pointer-events:none}
-video.on{opacity:1}
-.meta{display:flex;gap:10px;align-items:center;padding:11px 2px 0}
-.meta img{width:44px;height:44px;border-radius:10.5px;flex:none}
-strong{display:block;font-size:17px;font-weight:800;line-height:1.2}
-p{margin:7px 2px 0;color:var(--soft);line-height:1.45;text-wrap:pretty}
-:lang(ja) p{word-break:auto-phrase}
-section{grid-column:1/-1;border-top:2px solid var(--ink);margin-top:14px}
-section h2{margin:20px 0 8px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:0 40px}
-li .app{display:flex;gap:14px;align-items:center;padding:12px 0;border-radius:18px}
-li img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 0 0 1px #0000001a}
-li p{margin:3px 0 0;font-size:14px}
-footer{grid-column:1/-1;text-align:center;color:var(--soft);font-size:14px}
-.leaving .app{opacity:.25}.leaving .app.go{opacity:1;transform:scale(1.05)}
-@media(min-width:820px){main{max-width:1080px;grid-template-columns:2fr 1fr 1fr;gap:30px 24px;padding-top:7vh}ul{grid-template-columns:1fr 1fr}.app{align-self:start}#gori{grid-column:auto;padding:0}#gori .tile{aspect-ratio:auto;height:calc((min(100vw,1080px) - 84px)/4)}.float{left:24px}h1,:lang(ja) h1{font-size:76px;margin-top:10px}h1>span>span{display:inline-block}}
+body{margin:0;background:#000;color:#f5f5f7;font:400 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:auto;padding:max(52px,env(safe-area-inset-top)) 16px 56px}
+h1{margin:0 8px;font-size:clamp(42px,13.2vw,60px);font-weight:700;line-height:1.04;letter-spacing:-.035em}
+h1 span{display:block}
+:lang(ja) h1{font-size:clamp(36px,11.2vw,52px);line-height:1.16;letter-spacing:-.02em}
+h2{margin:34px 8px 12px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+/* --s is set while scrolling: 1 in the middle, smaller towards the top and bottom edge */
+li{transform:scale(var(--s,1));opacity:var(--o,1)}
+a{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none;border-radius:44px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+a:active{transform:scale(.96)}
+a:focus-visible{outline:3px solid #f5f5f7;outline-offset:3px}
+strong{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+p{margin:3px 0 0;color:var(--soft);font-size:15px;text-wrap:pretty}
+:lang(ja) p{word-break:auto-phrase;font-size:14px;line-height:1.45}
+.top{gap:14px}.top a{padding:14px 14px 16px 12px;gap:14px;border-radius:54px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 34%,#161618),#161618 78%)}
+.top strong{font-size:clamp(23px,6.6vw,30px);font-weight:700;letter-spacing:-.025em}
+.top small{display:block;margin-bottom:3px;color:var(--c);font-size:15px;font-weight:600;line-height:1.25}:lang(ja) .top small{font-size:13px;white-space:nowrap}
+.top p{color:#d2d2d7;margin-top:6px;font-size:16px}:lang(ja) .top p{font-size:15px}
+.face{position:relative;flex:none;width:clamp(140px,41vw,190px);aspect-ratio:1}
+.face svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.face circle{fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round}
+.face circle:first-child{opacity:.25}
+.face circle+circle{stroke-dasharray:100;stroke-dashoffset:0}
+.pic{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:var(--g)}
+.pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .m{object-fit:contain;object-position:50% 0;inset:7% -14% auto;width:128%;height:128%;visibility:hidden;transform-origin:50% 100%}
+.pic .m.on{visibility:visible;animation:pop .5s cubic-bezier(.25,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(1.08,.84)}55%{transform:scale(.97,1.04)}}
+/* Keeps Tokepi in the middle of the circle: --y follows it down as it melts */
+#toke .pic>*{transform:translate(-8%,var(--y,8.6%)) scale(1.2);transform-origin:0 0;transition:transform .14s linear,opacity 0s}
+video{opacity:0;pointer-events:none}video.on{opacity:1}
+.tag{position:absolute;left:50%;bottom:-3px;translate:-50% 0;padding:4px 12px;border-radius:20px;background:var(--c);color:#000;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px #161618}
+.more{gap:4px}
+.more a{padding:9px 14px}
+.more img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none}
+footer{margin-top:28px;text-align:center;color:var(--soft);font-size:14px}
+.leaving a{opacity:.3}.leaving a.go{opacity:1}
+@media(min-width:860px){main{max-width:1040px;display:grid;grid-template-columns:auto 480px;justify-content:center;gap:0 96px;padding-top:9vh}h1,:lang(ja) h1{font-size:76px;position:sticky;top:9vh;align-self:start}:lang(ja) h1{font-size:58px}h2:first-child{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="home">
-<h1><span class="en" role="img" aria-label="Level up your life"><span class="up"><i style="--n:0">L</i><i style="--n:1">e</i><i style="--n:2">v</i><i style="--n:3">e</i><i style="--n:4">l</i> <i style="--n:5">u</i><i style="--n:6">p</i></span> <span>your life</span></span><span class="ja" role="img" aria-label="人生をレベルアップ"><span>人生を</span><span class="up"><i style="--n:0">レ</i><i style="--n:1">ベ</i><i style="--n:2">ル</i><i style="--n:3">ア</i><i style="--n:4">ッ</i><i style="--n:5">プ</i></span></span></h1>
+<h1><span data-ja="人生を">Level up</span><span data-ja="レベルアップ">your life</span></h1>
+<div>
 <h2 data-ja="イチオシの3つ">My top 3</h2>
-
-<a class="app" id="gori" href="https://apps.apple.com/app/id6826784042">
- <div class="tile" aria-hidden="true">
-  <div class="bg" style="--c0:#e93324"></div>
-  <div class="actor on"><img src="img/gori1.webp" alt=""><img src="img/gori10.webp" alt=""><img src="img/gori30.webp" alt=""><img src="img/gori50.webp" alt=""><img src="img/gori70.webp" alt=""><img src="img/gori99.webp" alt="" class=on></div>
-  <div class="actor wide"><img class="on" src="img/gori30.webp" alt=""></div>
-  <div class="actor"><img class="on" src="img/gori50.webp" alt=""></div>
-  <div class="float"><div class="card">
-   <div class="pane on"><span class="k" data-ja="相棒のレベル">Your gorilla</span><span class="v n"><small>Lv</small><span id="lv">99</span></span><span class="bar"><b id="lvbar"></b></span></div>
-   <div class="pane"><span class="k" data-ja="スクワット">Squat</span><span class="q" data-ja="前回 100 kg × 5">Last time 100 kg × 5</span><span class="v" id="set">100 kg × 5</span></div>
-   <div class="pane"><span class="k" data-ja="今日の1枚">Today’s photo</span><span class="q" data-ja="ジムに行った日">Gym day</span><span class="v hi" id="xp">+100 XP</span></div>
-  </div><svg class="ok" viewBox="0 0 38 38"><circle cx="19" cy="19" r="16"/><path class="t" d="M12 19.5l5 5 9.500-10.500"/><path class="r" d="M33 5l3-4M37 11l5-2M27 0l1-5"/></svg></div></div>
- <div class="meta"><img src="img/icon_gori.webp" alt=""><strong>GORI GORI</strong></div>
- <p data-ja="ジムで1枚撮ってセットを記録すると、相棒のゴリラがLv1からLv99のCEOまで育つ、筋トレ記録アプリ。">A workout log where you snap a gym photo, log your sets, and watch your gorilla grow from Lv 1 to a Lv 99 CEO.</p>
-</a>
-
-<a class="app" id="toke" href="https://apps.apple.com/app/id6845500739">
- <div class="tile" aria-hidden="true">
-  <div class="clip"><img src="img/tokepi_tile.jpg" alt=""><video src="img/tokepi_tile.mp4" muted loop playsinline preload="auto"></video></div>
-  <div class="float"><div class="card">
-   <div class="pane on"><span class="k" data-ja="カチコチ">Frozen</span><span class="v"><span class="pct">100</span>%</span><span class="bar"><b></b></span></div>
-   <div class="pane"><span class="k" data-ja="SNS中…">Scrolling…</span><span class="v"><span class="pct">100</span>%</span><span class="bar"><b></b></span></div>
-   <div class="pane"><span class="k" data-ja="脳活で回復">Brain Boost</span><span class="v hi"><span class="pct">0</span>%</span><span class="bar"><b></b></span></div>
-  </div><svg class="ok on" viewBox="0 0 38 38"><circle cx="19" cy="19" r="16"/><path class="t" d="M12 19.5l5 5 9.500-10.500"/><path class="r" d="M33 5l3-4M37 11l5-2M27 0l1-5"/></svg></div></div>
- <div class="meta"><img src="img/icon_toke.webp" alt=""><strong data-ja="とけぴ">Tokepi</strong></div>
- <p data-ja="SNSを見た時間を自動で記録して、見すぎるほど とけぴが溶けて教えてくれるアプリ。">Tracks your social media time, and melts a little more the longer you scroll.</p>
-</a>
-
-<a class="app" id="bana" href="https://apps.apple.com/app/id6834742269">
- <div class="tile" aria-hidden="true">
-  <div class="bg" style="--c0:#ffc92e"></div>
-  <div class="actor on"><img src="img/aniki_think.webp" alt=""><img class="on" src="img/aniki_banana.webp" alt=""></div>
-  <div class="actor stand"><img class="on" src="img/stand.webp" alt=""></div>
-  <div class="actor"><img class="on" src="img/aniki_cheer.webp" alt=""></div>
-  <div class="float"><div class="card">
-   <div class="pane on"><span class="k" data-ja="粗利はいくら？">Gross profit?</span><span class="v" id="sum">= 40 🍌</span></div>
-   <div class="pane"><span class="k" data-ja="自分のお店">Your stand</span><span class="v hi" id="month">Month 1</span></div>
-   <div class="pane"><span class="k" data-ja="売上 − 原価 ＝ 粗利">Sales to profit</span><span class="bars"><b style="height:100%"></b><b style="height:80%"></b><b style="height:20%"></b></span></div>
-  </div><svg class="ok" viewBox="0 0 38 38"><circle cx="19" cy="19" r="16"/><path class="t" d="M12 19.5l5 5 9.500-10.500"/><path class="r" d="M33 5l3-4M37 11l5-2M27 0l1-5"/></svg></div></div>
- <div class="meta"><img src="img/icon_bana.webp" alt=""><strong>Banana MBA</strong></div>
- <p data-ja="バナナジュース屋を経営しながら、決算書やビジネスの基本を1日1レッスンで学べるアプリ。">Teaches you business basics, one lesson a day, while you run your own banana juice stand.</p>
-</a>
-
-<section>
-<h2 data-ja="ほかのアプリ">More apps</h2>
-<ul>
-<li><a class="app" href="https://apps.apple.com/app/id6833994030"><img src="img/icon_penguins.webp" alt="" loading="lazy"><div><strong>Tokyo Penguins</strong><p data-ja="電車の旅をしながら、かなからJLPT N1まで日本語を学べるアプリ。">Learn Japanese from kana to JLPT N1, one train station at a time.</p></div></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6826848413"><img src="img/icon_seiha.webp" alt="" loading="lazy"><div><strong data-ja="SEIHA 制覇">SEIHA</strong><p data-ja="行った国や都道府県を地図に塗って、浪人から天下人を目指す旅の記録アプリ。">Color in every country you visit and rise from ronin to shogun.</p></div></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6835124589"><img src="img/icon_shosai.webp" alt="" loading="lazy"><div><strong data-ja="Shosai 書斎">Shosai</strong><p data-ja="読んだ本と学んだことを、自分だけの本棚に残せる読書記録アプリ。">Keep the books you read on your own shelf, with what you learned from each.</p></div></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6834731985"><img src="img/icon_balcony.webp" alt="" loading="lazy"><div><strong data-ja="ベランダ菜園日記">Balcony Garden Diary</strong><p data-ja="ベランダ野菜の水やりを忘れず、とれた野菜のレシピまでわかる日記アプリ。">Remember to water your balcony vegetables, then find recipes for the harvest.</p></div></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6845472659"><img src="img/icon_fukusan.webp" alt="" loading="lazy"><div><strong data-ja="ふくさんのおくすり帳">Fukusan</strong><p data-ja="毎日のおくすりを飲んだか、ふくろうのふくさんと丸を押して確かめられるアプリ。">Tick off your daily medicine with an owl who reminds you (in Japanese).</p></div></a></li>
+<ul class="top">
+<li style="--c:#ff5a45;--g:#ffb938"><a id="gori" href="https://apps.apple.com/app/id6826784042">
+ <div class="face" aria-hidden="true"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle cx="56" cy="56" r="52" pathLength="100"/></svg>
+ <div class="pic"><img class="m" src="img/gori1.webp" alt=""><img class="m" src="img/gori10.webp" alt=""><img class="m" src="img/gori30.webp" alt=""><img class="m" src="img/gori50.webp" alt=""><img class="m" src="img/gori70.webp" alt=""><img class="m on" src="img/gori99.webp" alt=""></div><span class="tag">Lv 99</span></div>
+ <div><small data-ja="筋トレ記録">Workout log</small><strong>GORI GORI</strong><p data-ja="筋トレを記録すると、相棒のゴリラがLv99まで育つ。">Log your lifts and raise a gorilla from Lv&nbsp;1 to Lv&nbsp;99.</p></div></a></li>
+<li style="--c:#6fd0ff;--g:#c9e7fb"><a id="toke" href="https://apps.apple.com/app/id6845500739">
+ <div class="face" aria-hidden="true"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle cx="56" cy="56" r="52" pathLength="100"/></svg>
+ <div class="pic"><img src="img/tokepi_tile.jpg" alt=""><video src="img/tokepi_tile.mp4" muted loop playsinline preload="auto"></video></div><span class="tag">100%</span></div>
+ <div><small data-ja="ドーパミンデトックス">Dopamine detox</small><strong data-ja="とけぴ">Tokepi</strong><p data-ja="SNSを見すぎると、とけぴが溶けて教えてくれる。">Melts a little more the longer you scroll social media.</p></div></a></li>
+<li style="--c:#ffd23e;--g:#7fd0f5"><a id="bana" href="https://apps.apple.com/app/id6834742269">
+ <div class="face" aria-hidden="true"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle cx="56" cy="56" r="52" pathLength="100"/></svg>
+ <div class="pic"><img class="m" src="img/aniki_think.webp" alt=""><img class="m" src="img/aniki_banana.webp" alt=""><img class="m on" src="img/aniki_cheer.webp" alt=""></div><span class="tag" data-ja="3か月目">Month 3</span></div>
+ <div><small data-ja="ビジネス入門">Business 101</small><strong>Banana MBA</strong><p data-ja="バナナ屋を経営しながら、ビジネスの基本を学べる。">Learn business basics by running a banana juice stand.</p></div></a></li>
 </ul>
-</section>
-
+<h2 data-ja="ほかのアプリ">More apps</h2>
+<ul class="more">
+<li><a href="https://apps.apple.com/app/id6833994030"><img src="img/icon_penguins.webp" alt=""><div><strong>Tokyo Penguins</strong><p data-ja="電車の旅をしながら、日本語を学べる。">Learn Japanese, one train station at a time.</p></div></a></li>
+<li><a href="https://apps.apple.com/app/id6826848413"><img src="img/icon_seiha.webp" alt=""><div><strong data-ja="SEIHA 制覇">SEIHA</strong><p data-ja="行った国や都道府県を塗って、天下人を目指す。">Color in every country you visit, from ronin to shogun.</p></div></a></li>
+<li><a href="https://apps.apple.com/app/id6835124589"><img src="img/icon_shosai.webp" alt=""><div><strong data-ja="Shosai 書斎">Shosai</strong><p data-ja="読んだ本と学んだことを、自分の本棚に残せる。">Keep the books you read, and what they taught you.</p></div></a></li>
+<li><a href="https://apps.apple.com/app/id6834731985"><img src="img/icon_balcony.webp" alt=""><div><strong data-ja="ベランダ菜園日記">Balcony Garden Diary</strong><p data-ja="水やりを忘れず、とれた野菜のレシピもわかる。">Water your vegetables on time, then cook the harvest.</p></div></a></li>
+<li><a href="https://apps.apple.com/app/id6845472659"><img src="img/icon_fukusan.webp" alt=""><div><strong data-ja="ふくさんのおくすり帳">Fukusan</strong><p data-ja="毎日のおくすりを、ふくろうと一緒に確認できる。">Tick off your daily medicine with an owl (in Japanese).</p></div></a></li>
+</ul>
 <footer data-ja="タップするとApp Storeが開きます">Tap an app to open it in the App Store</footer>
+</div>
 </main>
 <script>
 {
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-if((navigator.language||'').startsWith('ja')){
-  document.documentElement.lang='ja';
-  for(const e of all('[data-ja]'))e.textContent=e.dataset.ja;
-}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-const ja=document.documentElement.lang==='ja', L=(en,j)=>ja?j:en, wait=s=>new Promise(r=>setTimeout(r,s*1000));
-// Roll a value: the old one leaves upward, the new one arrives from below
-const roll=(el,text)=>{
-  const old=el._v??el.textContent, a=document.createElement('span'), b=document.createElement('span');
-  el._v=text;a.textContent=old;b.textContent=text;
-  const box=document.createElement('span');box.className='roll';box.append(a,b);el.replaceChildren(box);
-  const o={duration:380,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'both'};
-  a.animate([{transform:'none'},{transform:'translateY(-105%)'}],o);
-  b.animate([{transform:'translateY(105%)'},{transform:'none'}],o).onfinish=()=>{if(box.isConnected)el.textContent=text};
-};
-const put=(el,text)=>{el._v=text;el.textContent=text};
-const stage=(id,colors)=>{
-  const t=$(id+' .tile'), card=t.querySelector('.card'), panes=[...t.querySelectorAll('.pane')], actors=[...t.querySelectorAll('.actor')], ok=t.querySelector('.ok'), bg=t.querySelector('.bg');
-  const fit=()=>{const p=t.querySelector('.pane.on');card.classList.add('sized');card.style.height=p.offsetHeight+'px';if(id==='#gori')card.style.width=p.offsetWidth+'px'};
-  let now=0;
-  addEventListener('resize',fit);document.fonts.ready.then(fit);fit();
-  return {fit,check:on=>ok.classList.toggle('on',on),go(i){
-    ok.classList.remove('on');
-    panes.forEach((p,k)=>p.classList.toggle('on',k===i));actors.forEach((p,k)=>p.classList.toggle('on',k===i));fit();
-    if(colors&&i!==now){const w=document.createElement('i');w.className='in';w.style.setProperty('--c',colors[i]);bg.append(w);while(bg.children.length>2)bg.firstChild.remove()}
-    now=i;
-  }};
-};
+const ja=(navigator.language||'').startsWith('ja');
+if(ja){document.documentElement.lang='ja';for(const e of all('[data-ja]'))e.textContent=e.dataset.ja}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, wait=s=>new Promise(r=>setTimeout(r,s*1000));
+const at={}, ring=(id,p)=>{at[id]=p;$(id+' circle+circle').style.strokeDashoffset=(100-p).toFixed(1)+'px'};
+const show=(id,p,text)=>{$(id+' .tag').textContent=text;
+  const from=at[id]??p,t0=performance.now();if(Math.abs(p-from)<8||p<from)return ring(id,p);
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/600));ring(id,from+(p-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 
 if(!still){
-  const pose=(imgs,i)=>imgs.forEach((m,k)=>{m.classList.toggle('on',k===i);m.classList.toggle('pop',k===i)});
+  // Rows shrink and dim as they near the top or bottom edge. Centres are measured once, so scrolling reads no layout.
+  const rows=all('li');let mid=[],queued=false;
+  const bend=()=>{queued=false;const h=innerHeight,y=scrollY,end=document.documentElement.scrollHeight-h-y;
+    rows.forEach((r,i)=>{const c=mid[i]-y,top=c/110,low=(h-c)/110+Math.max(0,1-end/110),k=Math.max(0,Math.min(1,top,low)),e=k*(2-k);
+      r.style.setProperty('--s',(.72+.28*e).toFixed(3));r.style.setProperty('--o',(.35+.65*e).toFixed(3))})};
+  const ask=()=>{if(!queued){queued=true;requestAnimationFrame(bend)}};
+  const measure=()=>{mid=rows.map(r=>{let y=r.offsetHeight/2,e=r;while(e){y+=e.offsetTop;e=e.offsetParent}return y});bend()};
+  measure();addEventListener('scroll',ask,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);
 
-  // GORI GORI: grow to Lv99, beat last time, take today's photo
-  const G=stage('#gori',['#e93324','#f3a51f','#3a1420']), gorillas=all('#gori .actor:nth-of-type(2) img'), levels=[1,10,30,50,70,99], lv=$('#lv'), lvbar=$('#lvbar');
-  const gori=async()=>{for(;;){
-    for(let g=0;g<6;g++){pose(gorillas,g);roll(lv,String(levels[g]));lvbar.style.transform=`scaleX(${levels[g]/99})`;await wait(g?.85:1.1)}
-    G.check(true);await wait(1.7);
-    put($('#set'),'100 kg × 5');G.go(1);await wait(1.25);roll($('#set'),'105 kg × 5');await wait(.45);G.check(true);await wait(1.7);
-    put($('#xp'),'+0 XP');G.go(2);await wait(1);roll($('#xp'),'+100 XP');await wait(.4);G.check(true);await wait(1.7);
-    put(lv,'1');lvbar.style.transform='scaleX(.01)';pose(gorillas,0);G.go(0);await wait(.5);
-  }};
+  const pose=(id,i)=>all(id+' .m').forEach((m,k)=>m.classList.toggle('on',k===i));
+  const loop=async(id,steps,hold)=>{for(;;)for(let i=0;i<steps.length;i++){pose(id,i);show(id,...steps[i]);await wait(i===steps.length-1?hold*2.4:hold)}};
+  Promise.all(all('.m').map(m=>m.decode().catch(()=>{}))).then(()=>{
+    loop('#gori',[1,10,30,50,70,99].map(n=>[n/.99,'Lv '+n]),1.05);
+    loop('#bana',[1,2,3].map(n=>[n/.03,ja?n+'か月目':'Month '+n]),1.7);
+  });
 
-  // Banana MBA: answer the quiz, run the stand, see the profit
-  const B=stage('#bana',['#ffc92e','#7fd0f5','#ff8a5c']), aniki=all('#bana .actor:nth-of-type(2) img'), month=n=>L('Month '+n,n+'か月目');
-  const bana=async()=>{for(;;){
-    put($('#sum'),'200 − 160');pose(aniki,0);await wait(1.9);
-    roll($('#sum'),'= 40 🍌');pose(aniki,1);await wait(.4);B.check(true);await wait(1.8);
-    put($('#month'),month(1));B.go(1);await wait(1.2);roll($('#month'),month(2));await wait(1);roll($('#month'),month(3));await wait(1.4);
-    B.go(2);await wait(1.7);B.check(true);await wait(1.9);
-    put($('#sum'),'200 − 160');pose(aniki,0);B.go(0);
-  }};
-  Promise.all(all('.actor img').map(m=>m.decode().catch(()=>{}))).then(()=>{gori();setTimeout(bana,900)});
-
-  // Tokepi: the card follows the clip. If autoplay is blocked the still picture stays.
-  const T=stage('#toke'), v=$('video'), pcts=all('#toke .pct'), bars=all('#toke .bar b'), keys=[[0,100],[.8,100],[5.6,0],[7,0],[10,100],[11.3,100]];
-  let part=0;
+  // Tokepi follows the clip. If autoplay is blocked the still picture stays at 100%.
+  const v=$('video'), keys=[[0,100],[.8,100],[5.6,0],[7,0],[10,100],[99,100]], play=()=>v.play().catch(()=>{});
   v.addEventListener('playing',()=>v.classList.add('on'));
-  const play=()=>v.play().catch(()=>{});
-  play(); addEventListener('touchstart',play,{once:true,passive:true});
+  play();addEventListener('touchstart',play,{once:true,passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
-  setInterval(()=>{const t=v.currentTime,i=Math.max(1,keys.findIndex(k=>k[0]>t)),[a0,p0]=keys[i-1],[a1,p1]=keys[i],n=Math.round(p0+(p1-p0)*(t-a0)/(a1-a0));
-    const want=t>.8&&t<6.6?1:t>=6.6&&t<10?2:0;
-    if(want!==part){part=want;T.go(want);if(!want)setTimeout(()=>T.check(true),350)}
-    pcts.forEach(e=>e.textContent=n);bars.forEach(e=>e.style.transform=`scaleX(${n/100})`)},90);
-}else{stage('#gori');stage('#toke');stage('#bana')}
-// The tapped app steps forward while the App Store opens; the link itself is a normal link.
+  setInterval(()=>{const t=v.currentTime,i=keys.findIndex(k=>k[0]>t),[a,p]=keys[i-1],[b,q]=keys[i],n=Math.round(p+(q-p)*(t-a)/(b-a));show('#toke',n,n+'%');$('#toke .pic').style.setProperty('--y',(n*.198-11.2).toFixed(1)+'%')},120);
+}
+// The tapped row stays lit while the App Store opens; the link itself is a normal link.
 const home=$('#home'), back=()=>{home.classList.remove('leaving');all('.go').forEach(e=>e.classList.remove('go'))};
-for(const e of all('.app'))e.addEventListener('click',()=>{home.classList.add('leaving');e.classList.add('go');setTimeout(back,1500)});
+for(const e of all('a'))e.addEventListener('click',()=>{home.classList.add('leaving');e.classList.add('go');setTimeout(back,1500)});
 addEventListener('pageshow',back);
 }
 </script>
